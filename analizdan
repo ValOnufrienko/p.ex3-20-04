@@ -1,0 +1,72 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import stats
+
+
+x1 = np.array([10.0, 8.0, 13.0, 9.0, 11.0, 14.0, 6.0, 4.0, 12.0, 7.0, 5.0])
+y1 = np.array([8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68])
+
+x2 = np.array([10.0, 8.0, 13.0, 9.0, 11.0, 14.0, 6.0, 4.0, 12.0, 7.0, 5.0])
+y2 = np.array([9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74])
+
+x3 = np.array([10.0, 8.0, 13.0, 9.0, 11.0, 14.0, 6.0, 4.0, 12.0, 7.0, 5.0])
+y3 = np.array([7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73])
+
+x4 = np.array([8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 19.0, 8.0, 8.0, 8.0])
+y4 = np.array([6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89])
+
+datasets = [(x1, y1), (x2, y2), (x3, y3), (x4, y4)]
+
+
+]
+
+
+fig, axs = plt.subplots(2, 2, figsize=(14, 10))
+fig.suptitle("Квартет Анскомба: Аналіз даних", fontsize=16)
+
+for i, (x, y) in enumerate(datasets):
+    ax = axs[i // 2, i % 2]
+    
+    # 1. Обчислення статистик
+    mean_x = np.mean(x)
+    mean_y = np.mean(y)
+    var_x = np.var(x, ddof=1) # ddof=1 для вибіркової дисперсії
+    var_y = np.var(y, ddof=1)
+    
+    # Лінійна регресія та кореляція
+    slope, intercept, r_value, p_value, std_err = stats.linregress(x, y)
+    
+    # 2. Побудова графіка
+    ax.scatter(x, y, color='blue', s=50, zorder=5) # Точки
+    
+    # Лінія регресії
+    x_line = np.linspace(2, 20, 100)
+    y_line = slope * x_line + intercept
+    ax.plot(x_line, y_line, color='red', linestyle='--', zorder=4)
+    
+    # Налаштування осей
+    ax.set_xlim(2, 20)
+    ax.set_ylim(2, 14)
+    ax.set_title(f"Набір даних {i + 1}")
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.grid(True, linestyle=':', alpha=0.6)
+    
+   
+    stats_text = (
+        f"Середнє x: {mean_x:.2f}\n"
+        f"Середнє y: {mean_y:.2f}\n"
+        f"Дисперсія x: {var_x:.2f}\n"
+        f"Дисперсія y: {var_y:.2f}\n"
+        f"Кореляція (r): {r_value:.3f}\n"
+        f"Рівняння: y = {slope:.2f}x + {intercept:.2f}\n\n"
+        f"Коментар:\n{comments[i]}"
+    )
+    
+    # Додаємо текстовий блок (bbox) в інформаційну область графіка
+    ax.text(0.05, 0.95, stats_text, transform=ax.transAxes, fontsize=9,
+            verticalalignment='top', bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
+
+plt.tight_layout()
+plt.subplots_adjust(top=0.92) # Трохи місця для головного заголовка
+plt.show()
